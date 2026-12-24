@@ -1,0 +1,887 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061b55">
+
+<title>Joyeux Noël 2026 | SHIMEL DEV Tech</title>
+
+<style>
+:root {
+    --navy:#041438;
+    --blue:#087cff;
+    --gold:#ffd45c;
+    --white:#fff;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    min-height:100vh;
+    overflow-x:hidden;
+    font-family:'Segoe UI',Arial,sans-serif;
+    color:white;
+    background:
+      radial-gradient(ellipse at 50% 35%,#164ca0 0%,transparent 55%),
+      linear-gradient(135deg,#020b29,#06266b 55%,#020b29);
+}
+
+.background-glow {
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background:
+      radial-gradient(circle at 10% 15%,#168cff33,transparent 25%),
+      radial-gradient(circle at 90% 80%,#ffd45c22,transparent 25%);
+    z-index:0;
+}
+
+/* HEADER */
+
+header {
+    position:relative;
+    z-index:3;
+    padding:15px 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    border-bottom:1px solid #ffffff20;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.brand-icon {
+    width:48px;
+    height:48px;
+    border-radius:14px;
+    background:linear-gradient(135deg,#087cff,#092c80);
+    display:grid;
+    place-items:center;
+    font-size:25px;
+    box-shadow:0 0 20px #078aff55;
+}
+
+.brand h2 {
+    font-size:19px;
+}
+
+.brand p {
+    font-size:10px;
+    color:#9fcaff;
+    letter-spacing:2px;
+}
+
+.language {
+    background:#ffffff12;
+    color:white;
+    border:1px solid #ffffff50;
+    padding:10px;
+    border-radius:10px;
+    outline:none;
+    cursor:pointer;
+}
+
+.language option {
+    color:#061b55;
+}
+
+/* CHRISTMAS LIGHTS */
+
+.lights {
+    position:relative;
+    z-index:2;
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    padding:18px 5px;
+    flex-wrap:wrap;
+}
+
+.light {
+    width:13px;
+    height:20px;
+    border-radius:50%;
+    background:#ffe36b;
+    box-shadow:0 0 15px currentColor;
+    animation:blink 1.2s infinite alternate;
+}
+
+.light:nth-child(2n) {
+    background:#00c8ff;
+    animation-delay:.4s;
+}
+
+.light:nth-child(3n) {
+    background:#ff4d75;
+    animation-delay:.8s;
+}
+
+@keyframes blink {
+    from {
+        opacity:.4;
+        box-shadow:0 0 5px currentColor;
+    }
+    to {
+        opacity:1;
+        box-shadow:0 0 22px currentColor;
+    }
+}
+
+/* SNOW */
+
+.snowflake {
+    position:fixed;
+    top:-20px;
+    color:white;
+    opacity:.85;
+    pointer-events:none;
+    z-index:10;
+    animation:snowfall linear forwards;
+}
+
+@keyframes snowfall {
+    0% {
+        transform:translateY(-10px) translateX(0) rotate(0);
+        opacity:0;
+    }
+    10% {opacity:.9;}
+    100% {
+        transform:translateY(110vh) translateX(80px) rotate(360deg);
+        opacity:.1;
+    }
+}
+
+/* MAIN */
+
+main {
+    position:relative;
+    z-index:2;
+    min-height:75vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:35px 15px 55px;
+    text-align:center;
+}
+
+.hero {
+    width:100%;
+    max-width:850px;
+}
+
+.badge {
+    display:inline-block;
+    border:1px solid #ffd45c88;
+    background:#ffd45c12;
+    color:var(--gold);
+    padding:9px 20px;
+    border-radius:30px;
+    font-size:12px;
+    letter-spacing:2px;
+    margin-bottom:20px;
+}
+
+h1 {
+    font-size:clamp(35px,7vw,68px);
+    line-height:1.12;
+    margin-bottom:15px;
+    background:linear-gradient(90deg,#fff,#a9dcff,#ffd45c);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.subtitle {
+    color:#d4e8ff;
+    font-size:16px;
+    line-height:1.8;
+    max-width:650px;
+    margin:auto;
+}
+
+.gold {
+    color:var(--gold);
+}
+
+/* CHRISTMAS TREE */
+
+.tree {
+    font-size:35px;
+    margin:18px 0 0;
+    animation:treeGlow 2s infinite alternate;
+}
+
+@keyframes treeGlow {
+    from {filter:drop-shadow(0 0 5px #fff);}
+    to {filter:drop-shadow(0 0 20px #ffd45c);}
+}
+
+/* GIFT */
+
+.gift-area {
+    margin:15px auto 20px;
+    cursor:pointer;
+    width:190px;
+    height:185px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% {transform:translateY(0);}
+    50% {transform:translateY(-13px);}
+}
+
+.gift {
+    width:130px;
+    height:105px;
+    position:relative;
+    background:linear-gradient(135deg,#087cff,#003b9e);
+    border-radius:8px;
+    box-shadow:0 15px 35px #0008,0 0 35px #168cff77;
+}
+
+.gift::before {
+    content:"";
+    position:absolute;
+    width:23px;
+    height:100%;
+    background:linear-gradient(90deg,#ffe08a,#ffbd22);
+    left:54px;
+}
+
+.gift::after {
+    content:"";
+    position:absolute;
+    height:17px;
+    width:100%;
+    background:linear-gradient(#ffe08a,#ffbd22);
+    top:45px;
+    left:0;
+}
+
+.gift-lid {
+    position:absolute;
+    z-index:3;
+    width:150px;
+    height:25px;
+    top:33px;
+    left:20px;
+    background:linear-gradient(135deg,#138dff,#0042a9);
+    border-radius:6px;
+    border-bottom:5px solid #ffca45;
+    transition:.6s ease;
+}
+
+.bow {
+    position:absolute;
+    top:-8px;
+    left:55px;
+    z-index:4;
+    font-size:40px;
+    text-shadow:0 0 12px #ffd45c;
+    transition:.6s ease;
+}
+
+.gift-label {
+    position:absolute;
+    bottom:5px;
+    width:100%;
+    font-size:12px;
+    color:white;
+    z-index:5;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+/* GIFT OPEN ANIMATION */
+
+.gift-area.opening {
+    animation:none;
+}
+
+.gift-area.opening .gift-lid {
+    transform:translate(-35px,-65px) rotate(-30deg);
+}
+
+.gift-area.opening .bow {
+    transform:translate(35px,-65px) rotate(30deg);
+}
+
+/* BUTTON */
+
+.open-btn {
+    display:inline-block;
+    background:linear-gradient(90deg,#ffd45c,#ffb51b);
+    color:#09265d;
+    text-decoration:none;
+    padding:16px 35px;
+    border-radius:40px;
+    font-weight:800;
+    font-size:15px;
+    border:none;
+    cursor:pointer;
+    box-shadow:0 8px 25px #ffd45c44;
+    transition:.3s;
+}
+
+.open-btn:hover {
+    transform:translateY(-4px) scale(1.04);
+    box-shadow:0 12px 35px #ffd45c88;
+}
+
+.instruction {
+    color:#b9d9ff;
+    font-size:12px;
+    margin-top:15px;
+}
+
+/* MUSIC */
+
+.music-btn {
+    position:fixed;
+    right:18px;
+    bottom:20px;
+    z-index:20;
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:#ffd45c;
+    color:#09265d;
+    border:none;
+    font-size:20px;
+    cursor:pointer;
+    box-shadow:0 0 20px #ffd45c66;
+}
+
+/* FOOTER */
+
+footer {
+    position:relative;
+    z-index:2;
+    padding:25px 15px;
+    text-align:center;
+    border-top:1px solid #ffffff20;
+    background:#020b2944;
+}
+
+footer h3 {
+    font-size:16px;
+    color:var(--gold);
+    margin-bottom:8px;
+}
+
+footer p {
+    color:#b9d9ff;
+    font-size:12px;
+    line-height:1.8;
+}
+
+footer a {
+    color:white;
+    text-decoration:none;
+}
+
+.footer-services {
+    margin:12px auto;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.footer-services span {
+    font-size:11px;
+    color:#d6eaff;
+    padding:7px 12px;
+    border:1px solid #ffffff30;
+    border-radius:20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px) {
+
+    header {
+        padding:12px;
+    }
+
+    .brand h2 {
+        font-size:15px;
+    }
+
+    .brand p {
+        font-size:8px;
+    }
+
+    .brand-icon {
+        width:40px;
+        height:40px;
+    }
+
+    main {
+        min-height:72vh;
+        padding:35px 12px;
+    }
+
+    .subtitle {
+        font-size:14px;
+    }
+
+    .lights {
+        gap:16px;
+    }
+
+    .light {
+        width:9px;
+        height:15px;
+    }
+
+    .open-btn {
+        padding:15px 25px;
+        font-size:13px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        scroll-behavior:auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="brand">
+        <div class="brand-icon">🌐</div>
+
+        <div>
+            <h2>SHIMEL DEV Tech</h2>
+            <p>IT SOLUTION</p>
+        </div>
+    </div>
+
+    <select class="language" id="language">
+        <option value="fr">🇫🇷 Français</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="ki">🇧🇮 Kirundi</option>
+    </select>
+
+</header>
+
+<!-- CHRISTMAS LIGHTS -->
+
+<div class="lights" aria-hidden="true">
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+    <span class="light"></span>
+</div>
+
+<!-- MAIN -->
+
+<main>
+
+    <section class="hero">
+
+        <div class="badge" id="badge">
+            ✨ CHRISTMAS SPECIAL 2026 ✨
+        </div>
+
+        <h1 id="title">
+            Joyeux Noël !
+        </h1>
+
+        <p class="subtitle" id="subtitle">
+            En cette période magique de Noël,
+            SHIMEL DEV Tech vous adresse ses meilleurs
+            vœux de bonheur, de paix et de réussite.
+        </p>
+
+        <div class="tree">🎄 ✨ 🎄</div>
+
+        <!-- GIFT -->
+
+        <div class="gift-area"
+             id="gift"
+             role="button"
+             tabindex="0"
+             aria-label="Ouvrir votre cadeau">
+
+            <div class="gift">
+
+                <div class="gift-lid"></div>
+
+                <div class="bow">🎀</div>
+
+                <div class="gift-label">
+                    SHIMEL DEV TECH
+                </div>
+
+            </div>
+
+        </div>
+
+        <h2 class="gold" id="gift-title">
+            Un cadeau spécial vous attend !
+        </h2>
+
+        <p class="instruction" id="instruction">
+            Cliquez sur le cadeau pour découvrir votre surprise.
+        </p>
+
+        <br>
+
+        <a href="cadeau.html?lang=fr"
+           class="open-btn"
+           id="openBtn">
+
+            🎁 OUVRIR MON CADEAU
+
+        </a>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>SHIMEL DEV Tech – IT SOLUTION</h3>
+
+    <div class="footer-services">
+
+        <span>💻 Développement Web & Mobile</span>
+
+        <span>🌐 Création de sites web</span>
+
+        <span>🔧 Maintenance logiciels</span>
+
+        <span>🎧 Assistance technique</span>
+
+        <span>🎓 Formation informatique</span>
+
+    </div>
+
+    <p id="footer-message">
+        Merci de faire partie de notre communauté.
+        Ensemble, construisons votre avenir numérique !
+    </p>
+
+    <p>
+        📞 +257 68961380
+        &nbsp; | &nbsp;
+
+        <a href="https://www.shimeldevtech.com"
+           target="_blank"
+           rel="noopener">
+
+           www.shimeldevtech.com
+
+        </a>
+    </p>
+
+    <p style="margin-top:12px">
+        © 2026 SHIMEL DEV Tech. Tous droits réservés.
+    </p>
+
+</footer>
+
+<!-- MUSIC BUTTON -->
+
+<button class="music-btn"
+        id="musicBtn"
+        aria-label="Activer ou désactiver la musique">
+
+    ♫
+
+</button>
+
+<!-- MUSIC -->
+
+<audio id="christmasMusic" loop preload="none">
+    <source src="assets/music/noel.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// ======================================
+// 1. TRILINGUAL SYSTEM
+// ======================================
+
+const translations = {
+
+    fr: {
+        title:"Joyeux Noël !",
+
+        subtitle:"En cette période magique de Noël, SHIMEL DEV Tech vous adresse ses meilleurs vœux de bonheur, de paix et de réussite.",
+
+        badge:"✨ CHRISTMAS SPECIAL 2026 ✨",
+
+        giftTitle:"Un cadeau spécial vous attend !",
+
+        instruction:"Cliquez sur le cadeau pour découvrir votre surprise.",
+
+        button:"🎁 OUVRIR MON CADEAU",
+
+        footer:"Merci de faire partie de notre communauté. Ensemble, construisons votre avenir numérique !"
+    },
+
+    en: {
+        title:"Merry Christmas!",
+
+        subtitle:"During this magical Christmas season, SHIMEL DEV Tech wishes you happiness, peace and success.",
+
+        badge:"✨ CHRISTMAS SPECIAL 2026 ✨",
+
+        giftTitle:"A special gift is waiting for you!",
+
+        instruction:"Click on the gift to discover your surprise.",
+
+        button:"🎁 OPEN MY GIFT",
+
+        footer:"Thank you for being part of our community. Together, let's build your digital future!"
+    },
+
+    ki: {
+        title:"Noheli nziza!",
+
+        subtitle:"Muri iki gihe ciza ca Noheli, SHIMEL DEV Tech ibipfurije umunezero, amahoro n'iterambere.",
+
+        badge:"✨ NOHELI IDASANZWE 2026 ✨",
+
+        giftTitle:"Hari akaganuke kihariye kakurindiriye!",
+
+        instruction:"Kanda ku kaganuke kugira umenye akandi kaguteguriwe.",
+
+        button:"🎁 FUNGURA AKAGANUKE KANJE",
+
+        footer:"Turabashimiye kuba mu muryango wacu. Twubake kazoza kanyu k'ubuhinga bwa none turi kumwe!"
+    }
+
+};
+
+
+// ======================================
+// 2. LANGUAGE MANAGEMENT
+// ======================================
+
+const languageSelect = document.getElementById("language");
+
+function changeLanguage(lang) {
+
+    const t = translations[lang] || translations.fr;
+
+    document.documentElement.lang = lang;
+
+    document.getElementById("title").textContent = t.title;
+
+    document.getElementById("subtitle").textContent = t.subtitle;
+
+    document.getElementById("badge").textContent = t.badge;
+
+    document.getElementById("gift-title").textContent = t.giftTitle;
+
+    document.getElementById("instruction").textContent = t.instruction;
+
+    document.getElementById("openBtn").textContent = t.button;
+
+    document.getElementById("footer-message").textContent = t.footer;
+
+    // Transmettre la langue à la deuxième page
+
+    document.getElementById("openBtn").href =
+        "cadeau.html?lang=" + encodeURIComponent(lang);
+
+    // Conserver le choix de langue
+
+    try {
+        localStorage.setItem("shimel_language", lang);
+    } catch(error) {
+        // La page continue même si le stockage est indisponible.
+    }
+}
+
+
+// Restaurer la langue choisie
+
+let savedLanguage = "fr";
+
+try {
+    savedLanguage = localStorage.getItem("shimel_language") || "fr";
+} catch(error) {
+    savedLanguage = "fr";
+}
+
+if (!translations[savedLanguage]) {
+    savedLanguage = "fr";
+}
+
+languageSelect.value = savedLanguage;
+
+changeLanguage(savedLanguage);
+
+
+languageSelect.addEventListener("change", function() {
+
+    changeLanguage(this.value);
+
+});
+
+
+// ======================================
+// 3. SNOW ANIMATION
+// ======================================
+
+function createSnow() {
+
+    const snow = document.createElement("div");
+
+    snow.className = "snowflake";
+
+    snow.textContent = Math.random() > 0.5 ? "❄" : "•";
+
+    snow.style.left = Math.random() * 100 + "vw";
+
+    snow.style.fontSize =
+        (Math.random() * 12 + 8) + "px";
+
+    snow.style.animationDuration =
+        (Math.random() * 5 + 5) + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => snow.remove(),11000);
+
+}
+
+setInterval(createSnow,180);
+
+
+// ======================================
+// 4. GIFT ANIMATION AND NAVIGATION
+// ======================================
+
+const gift = document.getElementById("gift");
+
+let isOpening = false;
+
+function openGift() {
+
+    if (isOpening) return;
+
+    isOpening = true;
+
+    gift.classList.add("opening");
+
+    const lang = languageSelect.value;
+
+    // Animation avant redirection
+
+    setTimeout(() => {
+
+        window.location.href =
+            "cadeau.html?lang=" + encodeURIComponent(lang);
+
+    },800);
+
+}
+
+gift.addEventListener("click",openGift);
+
+gift.addEventListener("keydown",function(e) {
+
+    if (e.key === "Enter" || e.key === " ") {
+
+        e.preventDefault();
+
+        openGift();
+
+    }
+
+});
+
+document.getElementById("openBtn")
+.addEventListener("click",function(e) {
+
+    e.preventDefault();
+
+    openGift();
+
+});
+
+
+// ======================================
+// 5. CHRISTMAS MUSIC
+// ======================================
+
+const music = document.getElementById("christmasMusic");
+
+const musicBtn = document.getElementById("musicBtn");
+
+musicBtn.addEventListener("click",async function() {
+
+    try {
+
+        if (music.paused) {
+
+            await music.play();
+
+            musicBtn.textContent = "♫";
+
+            musicBtn.style.background = "#00d4ff";
+
+        } else {
+
+            music.pause();
+
+            musicBtn.textContent = "♪";
+
+            musicBtn.style.background = "#ffd45c";
+
+        }
+
+    } catch(error) {
+
+        alert("Ajoutez le fichier audio assets/music/noel.mp3 pour activer la musique.");
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1139 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152f">
+<title>Votre cadeau de Noël | SHIMEL DEV Tech</title>
+
+<style>
+:root {
+    --blue: #087cff;
+    --navy: #07152f;
+    --gold: #ffd36a;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: white;
+    background:
+        radial-gradient(circle at 20% 20%, #123c75 0, transparent 35%),
+        radial-gradient(circle at 80% 70%, #123b67 0, transparent 35%),
+        linear-gradient(135deg, #030b1c, #071b3d 55%, #031024);
+    overflow-x: hidden;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+#snow-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.snow {
+    position: absolute;
+    top: -15px;
+    color: white;
+    animation: fall linear infinite;
+    opacity: .8;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) translateX(35px) rotate(360deg);
+    }
+}
+
+.glow {
+    position: fixed;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .16;
+    pointer-events: none;
+}
+
+.glow.one {
+    background: #008cff;
+    top: 10%;
+    left: -100px;
+}
+
+.glow.two {
+    background: #ffc247;
+    bottom: 5%;
+    right: -100px;
+}
+
+header {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #087cff, #00c6ff);
+    font-size: 25px;
+    box-shadow: 0 0 25px #087cff66;
+}
+
+.brand-name {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+.brand-name small {
+    display: block;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-top: 4px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+select, .music-btn {
+    background: #ffffff12;
+    color: white;
+    border: 1px solid #ffffff35;
+    border-radius: 30px;
+    padding: 10px 13px;
+    outline: none;
+}
+
+select option {
+    color: #07152f;
+}
+
+.music-btn {
+    font-size: 13px;
+}
+
+main {
+    position: relative;
+    z-index: 2;
+    width: min(950px, 92%);
+    margin: 20px auto 60px;
+    text-align: center;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--gold);
+    border: 1px solid #ffd36a55;
+    background: #ffd36a12;
+    border-radius: 30px;
+    padding: 9px 18px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(34px, 6vw, 65px);
+    line-height: 1.1;
+    margin-bottom: 18px;
+    font-weight: 900;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #fff, #ffd36a, #fff);
+    background-size: 200%;
+    color: transparent;
+    background-clip: text;
+    animation: shine 4s linear infinite;
+}
+
+@keyframes shine {
+    to { background-position: 200%; }
+}
+
+.subtitle {
+    color: #c4d6ef;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.screen {
+    display: none;
+    animation: appear .8s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.name-card {
+    width: min(480px, 100%);
+    margin: 35px auto;
+    padding: 32px 25px;
+    border: 1px solid #ffffff25;
+    background: linear-gradient(145deg, #ffffff15, #ffffff07);
+    border-radius: 25px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 60px #00000035;
+}
+
+.card-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.name-card h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.name-card p {
+    color: #b9cce5;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.name-input {
+    width: 100%;
+    padding: 16px;
+    background: #06152d;
+    color: white;
+    border: 1px solid #ffffff35;
+    border-radius: 12px;
+    outline: none;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.name-input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 15px #087cff55;
+}
+
+.primary-btn {
+    border: none;
+    border-radius: 40px;
+    padding: 15px 28px;
+    color: #06152d;
+    font-weight: 800;
+    background: linear-gradient(90deg, #ffd36a, #fff0b5);
+    box-shadow: 0 8px 25px #ffd36a35;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 35px #ffd36a65;
+}
+
+.secondary-btn {
+    border: 1px solid #ffffff40;
+    background: #ffffff10;
+    color: white;
+    border-radius: 40px;
+    padding: 13px 23px;
+    transition: .3s;
+}
+
+.secondary-btn:hover {
+    background: #ffffff25;
+}
+
+.error {
+    color: #ff9292;
+    margin-top: 12px;
+    font-size: 13px;
+    min-height: 18px;
+}
+
+/* MESSAGE */
+
+.message-box {
+    max-width: 760px;
+    margin: 35px auto;
+    padding: 38px 25px;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #ffffff16, #ffffff06);
+    border: 1px solid #ffffff30;
+    box-shadow: 0 20px 60px #00000035;
+}
+
+.big-star {
+    font-size: 65px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.15); }
+}
+
+.message-box h2 {
+    font-size: clamp(27px, 5vw, 43px);
+    margin: 15px 0;
+}
+
+.message-box p {
+    color: #d0def1;
+    line-height: 1.9;
+    margin: 12px auto;
+    max-width: 620px;
+}
+
+.signature {
+    color: var(--gold) !important;
+    font-weight: 800;
+    margin-top: 25px !important;
+}
+
+/* SERVICES */
+
+.services-heading {
+    margin: 45px 0 25px;
+}
+
+.services-heading h2 {
+    font-size: clamp(27px, 5vw, 42px);
+    margin-bottom: 12px;
+}
+
+.services-heading p {
+    color: #b9cce5;
+    line-height: 1.7;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 17px;
+    margin: 30px 0;
+    text-align: left;
+}
+
+.service-card {
+    position: relative;
+    padding: 24px;
+    background: linear-gradient(145deg, #ffffff16, #ffffff07);
+    border: 1px solid #ffffff25;
+    border-radius: 20px;
+    transition: .3s;
+    overflow: hidden;
+}
+
+.service-card:hover {
+    transform: translateY(-7px);
+    border-color: #ffd36a99;
+    box-shadow: 0 15px 35px #00000035;
+}
+
+.service-card::after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    background: #087cff22;
+    border-radius: 50%;
+    right: -30px;
+    bottom: -30px;
+}
+
+.service-icon {
+    font-size: 34px;
+    margin-bottom: 14px;
+}
+
+.service-card h3 {
+    font-size: 17px;
+    margin-bottom: 9px;
+    color: var(--gold);
+}
+
+.service-card p {
+    color: #c0d0e6;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* CONTACT */
+
+.contact-box {
+    margin-top: 35px;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #087cff30, #ffffff0b);
+    border: 1px solid #ffffff25;
+    border-radius: 25px;
+}
+
+.contact-box h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.contact-box p {
+    color: #c6d7ec;
+    line-height: 1.8;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.contact-link {
+    text-decoration: none;
+    color: white;
+    background: #ffffff15;
+    border: 1px solid #ffffff30;
+    padding: 12px 18px;
+    border-radius: 30px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.contact-link:hover {
+    background: #087cff;
+}
+
+.final-wish {
+    margin: 35px 0;
+    padding: 25px;
+}
+
+.final-wish h2 {
+    font-size: clamp(28px, 5vw, 43px);
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.final-wish p {
+    color: #c4d6ef;
+    line-height: 1.8;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 1px solid #ffffff18;
+    color: #8da7c8;
+    font-size: 12px;
+    line-height: 2;
+}
+
+footer strong {
+    color: var(--gold);
+}
+
+@media(max-width: 650px) {
+    header {
+        padding: 15px 4%;
+    }
+
+    .brand-name {
+        font-size: 11px;
+    }
+
+    .brand-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .header-actions {
+        gap: 6px;
+    }
+
+    select, .music-btn {
+        padding: 9px;
+        font-size: 11px;
+    }
+
+    main {
+        margin-top: 35px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .message-box {
+        padding: 28px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+<div id="snow-container"></div>
+
+<header>
+    <div class="brand">
+        <div class="brand-logo">🎄</div>
+        <div class="brand-name">
+            SHIMEL DEV Tech
+            <small>IT SOLUTION</small>
+        </div>
+    </div>
+
+    <div class="header-actions">
+        <select id="language" aria-label="Choisir la langue">
+            <option value="fr">🇫🇷 Français</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="ki">🇧🇮 Ikirundi</option>
+        </select>
+
+        <button class="music-btn" id="musicBtn">♫ Musique</button>
+    </div>
+</header>
+
+<main>
+
+    <!-- ÉTAPE 1 : NOM DU VISITEUR -->
+    <section class="screen active" id="nameScreen">
+
+        <div class="eyebrow" id="eyebrow1">✦ UN CADEAU SPÉCIAL POUR VOUS ✦</div>
+
+        <h1>
+            <span class="gradient-text" id="mainTitle">Un Noël magique</span><br>
+            <span id="mainTitle2">commence ici !</span>
+        </h1>
+
+        <p class="subtitle" id="introText">
+            Cette année, SHIMEL DEV Tech a préparé une petite surprise
+            pour vous. Mais avant de découvrir votre cadeau, nous aimerions
+            connaître votre nom.
+        </p>
+
+        <div class="name-card">
+            <div class="card-icon">🎁</div>
+
+            <h2 id="nameTitle">Comment vous appelez-vous ?</h2>
+
+            <p id="nameDescription">
+                Votre nom rendra ce message encore plus spécial.
+            </p>
+
+            <input
+                type="text"
+                id="visitorName"
+                class="name-input"
+                maxlength="40"
+                autocomplete="given-name"
+                placeholder="Entrez votre nom ici..."
+            >
+
+            <button class="primary-btn" id="continueBtn">
+                Découvrir mon cadeau ✨
+            </button>
+
+            <div class="error" id="errorMessage"></div>
+        </div>
+
+    </section>
+
+
+    <!-- ÉTAPE 2 : MESSAGE PERSONNALISÉ -->
+    <section class="screen" id="messageScreen">
+
+        <div class="eyebrow" id="eyebrow2">✦ UN MESSAGE POUR VOUS ✦</div>
+
+        <div class="message-box">
+            <div class="big-star">🌟</div>
+
+            <h2 id="personalTitle">Joyeux Noël !</h2>
+
+            <p id="personalGreeting"></p>
+
+            <p id="personalText1"></p>
+
+            <p id="personalText2"></p>
+
+            <p class="signature" id="signature">
+                Avec toute notre gratitude,<br>
+                SHIMEL DEV Tech – IT SOLUTION
+            </p>
+
+            <button class="primary-btn" id="discoverBtn">
+                Découvrir la suite 🎄
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- ÉTAPE 3 : SERVICES ET CONTACT -->
+    <section class="screen" id="servicesScreen">
+
+        <div class="eyebrow" id="eyebrow3">✦ NOTRE ENGAGEMENT POUR VOUS ✦</div>
+
+        <div class="services-heading">
+            <h2 id="servicesTitle">
+                La technologie au service de vos ambitions
+            </h2>
+
+            <p id="servicesIntro">
+                Pour Noël et pour la nouvelle année, continuons à construire
+                ensemble un avenir numérique.
+            </p>
+        </div>
+
+        <div class="services-grid" id="servicesGrid"></div>
+
+        <div class="contact-box">
+            <h2 id="contactTitle">Construisons votre avenir numérique !</h2>
+
+            <p id="contactDescription">
+                Vous avez un projet informatique ? Notre équipe est prête
+                à vous accompagner.
+            </p>
+
+            <div class="contact-links">
+                <a class="contact-link" href="https://wa.me/25768961380" target="_blank">
+                    💬 WhatsApp : +257 68961380
+                </a>
+
+                <a class="contact-link" href="https://www.shimeldevtech.com" target="_blank">
+                    🌐 www.shimeldevtech.com
+                </a>
+            </div>
+        </div>
+
+        <div class="final-wish">
+            <h2 id="newYearTitle">🎉 Bonne année 2027 !</h2>
+
+            <p id="newYearText">
+                Que cette nouvelle année soit remplie de réussite,
+                d'innovation, de paix et de nouvelles opportunités.
+            </p>
+
+            <div class="action-buttons">
+                <button class="primary-btn" id="shareBtn">
+                    📲 Partager ce cadeau
+                </button>
+
+                <button class="secondary-btn" id="restartBtn">
+                    ↻ Recommencer
+                </button>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <strong>SHIMEL DEV Tech – IT SOLUTION</strong><br>
+    <span id="footerText">Créer. Innover. Construire l'avenir.</span><br>
+    © 2026–2027 | <span id="footerThanks">Merci de faire partie de notre aventure.</span>
+</footer>
+
+<audio id="christmasMusic" loop>
+    <source src="assets/music/noel.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* ================================
+   TRADUCTIONS
+================================ */
+
+const translations = {
+
+fr: {
+    eyebrow1: "✦ UN CADEAU SPÉCIAL POUR VOUS ✦",
+    mainTitle: "Un Noël magique",
+    mainTitle2: "commence ici !",
+    introText: "Cette année, SHIMEL DEV Tech a préparé une petite surprise pour vous. Mais avant de découvrir votre cadeau, nous aimerions connaître votre nom.",
+    nameTitle: "Comment vous appelez-vous ?",
+    nameDescription: "Votre nom rendra ce message encore plus spécial.",
+    placeholder: "Entrez votre nom ici...",
+    continue: "Découvrir mon cadeau ✨",
+    error: "Veuillez entrer votre nom pour continuer.",
+    eyebrow2: "✦ UN MESSAGE POUR VOUS ✦",
+    personalTitle: "Joyeux Noël !",
+    greeting: "Cher(e) {name},",
+    text1: "En cette période magique de Noël, toute l'équipe de SHIMEL DEV Tech – IT SOLUTION vous adresse ses vœux les plus chaleureux.",
+    text2: "Merci pour votre confiance, votre soutien et votre présence. Que cette fête apporte à votre vie la paix, la joie, la santé et de magnifiques réussites.",
+    signature: "Avec toute notre gratitude,<br>SHIMEL DEV Tech – IT SOLUTION",
+    discover: "Découvrir la suite 🎄",
+    eyebrow3: "✦ NOTRE ENGAGEMENT POUR VOUS ✦",
+    servicesTitle: "La technologie au service de vos ambitions",
+    servicesIntro: "Pour Noël et pour la nouvelle année, continuons à construire ensemble un avenir numérique.",
+    services: [
+        ["💻", "Développement d'applications web et mobile", "Des solutions numériques adaptées à vos besoins et à vos activités."],
+        ["🌐", "Création de sites web d'entreprise", "Une présence professionnelle sur Internet pour valoriser votre entreprise."],
+        ["🛠️", "Maintenance logiciels", "Un accompagnement pour maintenir vos logiciels performants et fiables."],
+        ["🤝", "Assistance technique", "Une aide technique pour résoudre vos difficultés informatiques."],
+        ["🎓", "Formation informatique", "Des formations en bureautique et en développement pour renforcer vos compétences."]
+    ],
+    contactTitle: "Construisons votre avenir numérique !",
+    contactDescription: "Vous avez un projet informatique ? Notre équipe est prête à vous accompagner.",
+    newYearTitle: "🎉 Bonne année 2027 !",
+    newYearText: "Que cette nouvelle année soit remplie de réussite, d'innovation, de paix et de nouvelles opportunités.",
+    share: "📲 Partager ce cadeau",
+    restart: "↻ Recommencer",
+    footer: "Créer. Innover. Construire l'avenir.",
+    thanks: "Merci de faire partie de notre aventure.",
+    musicOn: "♫ Musique",
+    musicOff: "♫ Arrêter"
+},
+
+en: {
+    eyebrow1: "✦ A SPECIAL GIFT FOR YOU ✦",
+    mainTitle: "A magical Christmas",
+    mainTitle2: "starts here!",
+    introText: "This year, SHIMEL DEV Tech has prepared a little surprise for you. Before discovering your gift, we would love to know your name.",
+    nameTitle: "What is your name?",
+    nameDescription: "Your name will make this message even more special.",
+    placeholder: "Enter your name here...",
+    continue: "Discover my gift ✨",
+    error: "Please enter your name to continue.",
+    eyebrow2: "✦ A MESSAGE FOR YOU ✦",
+    personalTitle: "Merry Christmas!",
+    greeting: "Dear {name},",
+    text1: "During this magical Christmas season, the entire SHIMEL DEV Tech – IT SOLUTION team sends you its warmest wishes.",
+    text2: "Thank you for your trust, support and presence. May this celebration bring you peace, joy, good health and wonderful achievements.",
+    signature: "With gratitude,<br>SHIMEL DEV Tech – IT SOLUTION",
+    discover: "Discover more 🎄",
+    eyebrow3: "✦ OUR COMMITMENT TO YOU ✦",
+    servicesTitle: "Technology serving your ambitions",
+    servicesIntro: "This Christmas and throughout the new year, let's continue building a digital future together.",
+    services: [
+        ["💻", "Web and mobile application development", "Digital solutions tailored to your needs and activities."],
+        ["🌐", "Business website creation", "A professional online presence to showcase your business."],
+        ["🛠️", "Software maintenance", "Support to keep your software reliable and efficient."],
+        ["🤝", "Technical support", "Technical assistance to solve your IT problems."],
+        ["🎓", "IT training", "Office software and development training to strengthen your skills."]
+    ],
+    contactTitle: "Let's build your digital future!",
+    contactDescription: "Have an IT project? Our team is ready to support you.",
+    newYearTitle: "🎉 Happy New Year 2027!",
+    newYearText: "May this new year bring you success, innovation, peace and wonderful opportunities.",
+    share: "📲 Share this gift",
+    restart: "↻ Start again",
+    footer: "Create. Innovate. Build the future.",
+    thanks: "Thank you for being part of our journey.",
+    musicOn: "♫ Music",
+    musicOff: "♫ Stop",
+    musicError: "Music file not found. Check assets/music/noel.mp3."
+},
+
+ki: {
+    eyebrow1: "✦ INGABIRE YIHARIYE KURI WE ✦",
+    mainTitle: "Noheli y'ubuhirwe",
+    mainTitle2: "itanguriye hano!",
+    introText: "Uyu mwaka, SHIMEL DEV Tech yaguteguriye akaganuke kadasanzwe. Ariko imbere yo kubona ingabire yawe, turashaka kumenya izina ryawe.",
+    nameTitle: "Witwa nde?",
+    nameDescription: "Izina ryawe rituma ubu butumwa burushiriza kuba ubudasanzwe.",
+    placeholder: "Andika izina ryawe hano...",
+    continue: "Raba ingabire yanje ✨",
+    error: "Andika izina ryawe kugira ushobore kubandanya.",
+    eyebrow2: "✦ UBUTUMWA BWAWE ✦",
+    personalTitle: "Noheli nziza!",
+    greeting: "Mukundwa {name},",
+    text1: "Muri iki gihe ciza ca Noheli, abagize SHIMEL DEV Tech – IT SOLUTION barakuramutsa kandi bakwipfuriza umunezero.",
+    text2: "Turagushimiye ku kwizera, ku gushigikira no kuba uri kumwe natwe. Noheli ikuzanire amahoro, umunezero, amagara meza n'iterambere.",
+    signature: "Tubikunze cane,<br>SHIMEL DEV Tech – IT SOLUTION",
+    discover: "Raba ibindi 🎄",
+    eyebrow3: "✦ IVYO TUKWIPFUZA KUGERAKO ✦",
+    servicesTitle: "Ubuhinga bwa none bufasha gushika ku ndoto zawe",
+    servicesIntro: "Muri iyi Noheli no mu mwaka mushasha, tubandanye kwubaka kazoza keza mu buhinga bwa none.",
+    services: [
+        ["💻", "Gukora imbuga n'ama application", "Dukora porogarama zijanye n'ivyo ukeneye n'ibikorwa vyawe."],
+        ["🌐", "Gukora imbuga z'amashirahamwe", "Dufasha ishirahamwe ryawe kumenyekana kuri Internet."],
+        ["🛠️", "Gukora maintenance ya logiciels", "Dufasha kugira porogarama zawe zigume zikora neza."],
+        ["🤝", "Ubufasha mu vy'ubuhinga bwa none", "Turagufasha gutorera umuti ingorane zijanye na informatique."],
+        ["🎓", "Inyigisho za informatique", "Inyigisho za bureautique no gukora porogarama kugira wongere ubumenyi."]
+    ],
+    contactTitle: "Twubake kazoza kawe mu buhinga bwa none!",
+    contactDescription: "Ufise umugambi wa informatique? Umugwi wacu uriteguye kugufasha.",
+    newYearTitle: "🎉 Umwaka mushasha wa 2027 mwiza!",
+    newYearText: "Uyu mwaka mushasha ukuzanire kuroranirwa, udushasha, amahoro n'amahirwe mashasha.",
+    share: "📲 Sangiza abandi iyi ngabire",
+    restart: "↻ Tangura kandi",
+    footer: "Kurema. Guhingura. Kwubaka kazoza.",
+    thanks: "Turagushimiye kuba uri kumwe natwe.",
+    musicOn: "♫ Umuziki",
+    musicOff: "♫ Hagarika"
+}
+
+};
+
+
+/* ================================
+   VARIABLES ET NAVIGATION
+================================ */
+
+const languageSelect = document.getElementById("language");
+const nameInput = document.getElementById("visitorName");
+const errorMessage = document.getElementById("errorMessage");
+const music = document.getElementById("christmasMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+let currentLanguage =
+    new URLSearchParams(window.location.search).get("lang") || "fr";
+
+let visitorName = "";
+
+if (!translations[currentLanguage]) {
+    currentLanguage = "fr";
+}
+
+languageSelect.value = currentLanguage;
+
+function showScreen(screenId) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(screenId).classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+/* ================================
+   AFFICHAGE DES SERVICES
+================================ */
+
+function renderServices() {
+    const t = translations[currentLanguage];
+    const grid = document.getElementById("servicesGrid");
+
+    grid.innerHTML = "";
+
+    t.services.forEach(service => {
+        const card = document.createElement("article");
+        card.className = "service-card";
+
+        const icon = document.createElement("div");
+        icon.className = "service-icon";
+        icon.textContent = service[0];
+
+        const title = document.createElement("h3");
+        title.textContent = service[1];
+
+        const description = document.createElement("p");
+        description.textContent = service[2];
+
+        card.append(icon, title, description);
+        grid.appendChild(card);
+    });
+}
+
+
+/* ================================
+   CHANGEMENT DE LANGUE
+================================ */
+
+function translatePage() {
+    const t = translations[currentLanguage];
+
+    const textIds = [
+        "eyebrow1", "mainTitle", "mainTitle2", "introText",
+        "nameTitle", "nameDescription", "eyebrow2",
+        "personalTitle", "text1", "text2", "eyebrow3",
+        "servicesTitle", "servicesIntro", "contactTitle",
+        "contactDescription", "newYearTitle", "newYearText",
+        "footerText", "footerThanks"
+    ];
+
+    textIds.forEach(id => {
+        const element = document.getElementById(id);
+
+        if (element && t[id] !== undefined) {
+            element.textContent = t[id];
+        }
+    });
+
+    nameInput.placeholder = t.placeholder;
+
+    document.getElementById("continueBtn").textContent = t.continue;
+    document.getElementById("discoverBtn").textContent = t.discover;
+    document.getElementById("shareBtn").textContent = t.share;
+    document.getElementById("restartBtn").textContent = t.restart;
+
+    document.getElementById("signature").innerHTML = t.signature;
+
+    if (visitorName) {
+        document.getElementById("personalGreeting").textContent =
+            t.greeting.replace("{name}", visitorName);
+    }
+
+    musicBtn.textContent = music.paused ? t.musicOn : t.musicOff;
+
+    renderServices();
+
+    document.documentElement.lang = currentLanguage;
+
+    const url = new URL(window.location.href);
+    url.searchParams.set("lang", currentLanguage);
+    history.replaceState({}, "", url);
+}
+
+languageSelect.addEventListener("change", function() {
+    currentLanguage = this.value;
+    translatePage();
+});
+
+
+/* ================================
+   PERSONNALISATION
+================================ */
+
+function continueToMessage() {
+    const t = translations[currentLanguage];
+
+    visitorName = nameInput.value.trim();
+
+    if (!visitorName) {
+        errorMessage.textContent = t.error;
+        nameInput.focus();
+        return;
+    }
+
+    errorMessage.textContent = "";
+
+    document.getElementById("personalGreeting").textContent =
+        t.greeting.replace("{name}", visitorName);
+
+    document.getElementById("text1").textContent = t.text1;
+    document.getElementById("text2").textContent = t.text2;
+
+    showScreen("messageScreen");
+
+    launchConfetti();
+}
+
+document.getElementById("continueBtn").addEventListener("click", continueToMessage);
+
+nameInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        continueToMessage();
+    }
+});
+
+document.getElementById("discoverBtn").addEventListener("click", function() {
+    showScreen("servicesScreen");
+    launchConfetti();
+});
+
+
+/* ================================
+   PARTAGE DU CADEAU
+================================ */
+
+document.getElementById("shareBtn").addEventListener("click", async function() {
+    const t = translations[currentLanguage];
+
+    const shareText =
+        currentLanguage === "en"
+        ? "Merry Christmas and Happy New Year 2027! A special greeting from SHIMEL DEV Tech."
+        : currentLanguage === "ki"
+        ? "Noheli nziza n'umwaka mushasha wa 2027 mwiza! Ubutumwa bwa SHIMEL DEV Tech."
+        : "Joyeux Noël et bonne année 2027 ! Un message spécial de SHIMEL DEV Tech.";
+
+    const shareData = {
+        title: "SHIMEL DEV Tech – Joyeux Noël",
+        text: shareText,
+        url: window.location.href
+    };
+
+    try {
+        if (navigator.share) {
+            await navigator.share(shareData);
+        } else {
+            await navigator.clipboard.writeText(
+                shareText + " " + window.location.href
+            );
+
+            alert(
+                currentLanguage === "en"
+                ? "Link copied! You can now share it."
+                : currentLanguage === "ki"
+                ? "Lien yafashwe. Ushobora kuyisangiza abandi."
+                : "Lien copié ! Vous pouvez maintenant le partager."
+            );
+        }
+    } catch (error) {
+        console.log("Partage annulé ou indisponible.", error);
+    }
+});
+
+
+/* ================================
+   RECOMMENCER
+================================ */
+
+document.getElementById("restartBtn").addEventListener("click", function() {
+    visitorName = "";
+    nameInput.value = "";
+    errorMessage.textContent = "";
+
+    showScreen("nameScreen");
+});
+
+
+/* ================================
+   MUSIQUE DE NOËL
+================================ */
+
+musicBtn.addEventListener("click", async function() {
+    const t = translations[currentLanguage];
+
+    if (music.paused) {
+        try {
+            await music.play();
+            musicBtn.textContent = t.musicOff;
+        } catch (error) {
+            alert(
+                currentLanguage === "en"
+                ? "Music could not be played. Check your MP3 file."
+                : currentLanguage === "ki"
+                ? "Umuziki ntushoboye kuvuza. Raba dosiye ya MP3."
+                : "Impossible de lancer la musique. Vérifiez votre fichier MP3."
+            );
+        }
+    } else {
+        music.pause();
+        musicBtn.textContent = t.musicOn;
+    }
+});
+
+
+/* ================================
+   NEIGE ANIMÉE
+================================ */
+
+const snowContainer = document.getElementById("snow-container");
+
+function createSnow() {
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.textContent = Math.random() > 0.5 ? "❄" : "✧";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (Math.random() * 13 + 7) + "px";
+    snow.style.animationDuration = (Math.random() * 7 + 5) + "s";
+    snow.style.opacity = Math.random() * 0.7 + 0.2;
+
+    snowContainer.appendChild(snow);
+
+    setTimeout(() => snow.remove(), 13000);
+}
+
+setInterval(createSnow, 220);
+
+
+/* ================================
+   CONFETTIS
+================================ */
+
+function launchConfetti() {
+    const symbols = ["✨", "⭐", "🎄", "❄", "🎉", "🎁"];
+
+    for (let i = 0; i < 35; i++) {
+        const particle = document.createElement("div");
+
+        particle.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        particle.style.position = "fixed";
+        particle.style.left = Math.random() * 100 + "vw";
+        particle.style.top = "-30px";
+        particle.style.fontSize = (Math.random() * 15 + 15) + "px";
+        particle.style.zIndex = "10";
+        particle.style.pointerEvents = "none";
+        particle.style.transition = "transform 3s linear, opacity 3s";
+
+        document.body.appendChild(particle);
+
+        setTimeout(() => {
+            particle.style.transform =
+                `translate(${Math.random() * 100 - 50}px, 110vh) rotate(500deg)`;
+            particle.style.opacity = "0";
+        }, 50);
+
+        setTimeout(() => particle.remove(), 3200);
+    }
+}
+
+
+/* ================================
+   INITIALISATION
+================================ */
+
+translatePage();
+
+</script>
+
+</body>
+</html>
